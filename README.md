@@ -116,6 +116,37 @@ telemetry needs osquery — see `docs/DETECTION_RESPONSE_DESIGN.md`.)
 
 ---
 
+## In action
+
+Screenshots from a live run against a real Wazuh deployment.
+*(Host, username and IP details are redacted.)*
+
+**1 · Detection** — a LaunchAgent persistence file is dropped; the custom rule fires, MITRE-tagged (T1547.011, rule 100010).
+
+![Wazuh detection, MITRE-tagged](docs/screenshots/wazuh-detection.png)
+
+**2 · Automated triage** — watch mode picks the alert up and runs the pipeline end to end: triage → response → notes.
+
+![Pipeline running in the terminal](docs/screenshots/pipeline-terminal.png)
+
+**3 · Live case view** — the dashboard streams each case: verdict + confidence, the proposed actions, and the case note.
+
+![Live dashboard streaming a case](docs/screenshots/dashboard-live-triage.png)
+
+**4 · Human-in-the-loop** — every state-changing action is gated on a human: one Slack message per action, Approve or Reject.
+
+![Slack approval with Approve/Reject buttons](docs/screenshots/slack-approval.png)
+
+**5 · Case queue** — several detections, including the D4 correlation rule firing on multi-vector persistence.
+
+![Dashboard case queue](docs/screenshots/dashboard-case-queue.png)
+
+**6 · Evaluation** — held-out benchmark: Claude and the open Foundation-Sec-8B, each ±RAG, plus a LoRA fine-tune.
+
+![Model comparison table](docs/screenshots/model-comparison.png)
+
+---
+
 ## Quickstart
 
 Prerequisites: a deployed Wazuh manager with a macOS agent enrolled

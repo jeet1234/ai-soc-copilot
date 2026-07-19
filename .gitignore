@@ -46,7 +46,7 @@ PROGRESS.md
 .claude/
 
 # Proof-of-work screenshots — bundled into the submission zip directly, not tracked
-screenshots/
+/screenshots/
 
 # Slide-deck build area (node_modules, generated pptx)
 slides_build/
